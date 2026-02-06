@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Robot Walk Cycle</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to top, #2c3e50, #000);
+}
+
+/* Scene */
+.scene {
+    position: relative;
+}
+
+/* Robot Container */
+.robot {
+    position: relative;
+    animation: bodyBounce 0.6s ease-in-out infinite alternate;
+}
+
+/* Head */
+.head {
+    width: 60px;
+    height: 60px;
+    background: #bbb;
+    margin: 0 auto;
+    border-radius: 8px;
+}
+
+/* Body */
+.body {
+    width: 80px;
+    height: 100px;
+    background: #999;
+    margin: 0 auto;
+    border-radius: 10px;
+}
+
+/* Arms */
+.arm {
+    width: 15px;
+    height: 80px;
+    background: #aaa;
+    position: absolute;
+    top: 70px;
+    transform-origin: top center;
+}
+
+.arm.left  { left: -20px; animation: armSwing 0.6s ease-in-out infinite alternate; }
+.arm.right { right: -20px; animation: armSwing 0.6s ease-in-out infinite alternate-reverse; }
+
+/* Legs */
+.leg {
+    width: 20px;
+    height: 90px;
+    background: #888;
+    position: absolute;
+    top: 160px;
+    transform-origin: top center;
+}
+
+.leg.left  { left: 15px; animation: legMove 0.6s ease-in-out infinite alternate; }
+.leg.right { right: 15px; animation: legMove 0.6s ease-in-out infinite alternate-reverse; }
+
+/* Animations */
+@keyframes armSwing {
+    0%   { transform: rotate(-25deg); }
+    100% { transform: rotate(25deg); }
+}
+
+@keyframes legMove {
+    0%   { transform: rotate(25deg); }
+    100% { transform: rotate(-25deg); }
+}
+
+@keyframes bodyBounce {
+    0%   { transform: translateY(0px); }
+    100% { transform: translateY(5px); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+    <div class="robot">
+        <div class="head"></div>
+        <div class="body"></div>
+
+        <div class="arm left"></div>
+        <div class="arm right"></div>
+
+        <div class="leg left"></div>
+        <div class="leg right"></div>
+    </div>
+</div>
+
+</body>
+</html>

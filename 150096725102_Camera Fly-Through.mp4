@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Camera Fly Through</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    background: black;
+    perspective: 800px; /* Depth */
+}
+
+/* Scene */
+.scene {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    transform-style: preserve-3d;
+}
+
+/* Camera movement */
+.camera {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    animation: fly 8s linear infinite;
+}
+
+/* 3D Box Objects */
+.box {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background: rgba(0, 255, 255, 0.7);
+    border: 2px solid white;
+}
+
+/* Position objects in 3D space */
+.box1 { transform: translateZ(-300px) translateX(-200px); }
+.box2 { transform: translateZ(-600px) translateX(200px); }
+.box3 { transform: translateZ(-900px) translateX(-150px); }
+.box4 { transform: translateZ(-1200px) translateX(150px); }
+.box5 { transform: translateZ(-1500px); }
+
+/* Camera Fly Animation */
+@keyframes fly {
+    from {
+        transform: translateZ(0px);
+    }
+    to {
+        transform: translateZ(1500px);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+    <div class="camera">
+        <div class="box box1"></div>
+        <div class="box box2"></div>
+        <div class="box box3"></div>
+        <div class="box box4"></div>
+        <div class="box box5"></div>
+    </div>
+</div>
+
+</body>
+</html>

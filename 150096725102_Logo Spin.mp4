@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>3D Logo Spin</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at center, #1a1a1a, #000);
+    perspective: 1000px; /* Depth effect */
+}
+
+/* Logo Container */
+.logo-container {
+    transform-style: preserve-3d;
+    animation: spin 6s linear infinite;
+}
+
+/* 3D Text */
+.logo {
+    font-size: 80px;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+    color: #00ffff;
+    text-shadow:
+        2px 2px 0 #00cccc,
+        4px 4px 0 #009999,
+        6px 6px 10px rgba(0, 255, 255, 0.5);
+    transform: translateZ(100px);
+}
+
+/* Animation */
+@keyframes spin {
+    0% {
+        transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+    }
+    100% {
+        transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="logo-container">
+    <div class="logo">Olivia wilson</div>
+</div>
+
+</body>
+</html>
+

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Pendulum Motion</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to bottom, #1e3c72, #2a5298);
+}
+
+/* Frame */
+.frame {
+    width: 300px;
+    height: 400px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+/* String */
+.string {
+    width: 4px;
+    height: 250px;
+    background: white;
+    position: absolute;
+    top: 0;
+    transform-origin: top center;
+    animation: swing 2s ease-in-out infinite alternate;
+}
+
+/* Ball */
+.ball {
+    width: 50px;
+    height: 50px;
+    background: gold;
+    border-radius: 50%;
+    position: absolute;
+    bottom: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+}
+
+/* Hook */
+.hook {
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    top: -10px;
+}
+
+/* Animation */
+@keyframes swing {
+    0% {
+        transform: rotate(-30deg);
+    }
+    100% {
+        transform: rotate(30deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="frame">
+    <div class="hook"></div>
+    <div class="string">
+        <div class="ball"></div>
+    </div>
+</div>
+
+</body>
+</html>

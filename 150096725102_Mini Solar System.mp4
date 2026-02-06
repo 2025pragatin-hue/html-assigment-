@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Mini Solar System</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at center, #000814, #000);
+    overflow: hidden;
+}
+
+/* Solar System Container */
+.solar-system {
+    position: relative;
+    width: 500px;
+    height: 500px;
+}
+
+/* Sun */
+.sun {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, #ffcc00, #ff6600);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 40px #ff9900;
+}
+
+/* Orbit Rings */
+.orbit {
+    position: absolute;
+    border: 1px dashed rgba(255,255,255,0.2);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Orbit Sizes */
+.orbit1 { width: 150px; height: 150px; animation: rotate 6s linear infinite; }
+.orbit2 { width: 250px; height: 250px; animation: rotate 10s linear infinite; }
+.orbit3 { width: 350px; height: 350px; animation: rotate 14s linear infinite; }
+
+/* Planets */
+.planet {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Different Planets */
+.planet1 { background: #00bfff; }
+.planet2 { background: #ff4d4d; }
+.planet3 { background: #9b59b6; }
+
+/* Rotation Animation */
+@keyframes rotate {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="solar-system">
+    <div class="sun"></div>
+
+    <div class="orbit orbit1">
+        <div class="planet planet1"></div>
+    </div>
+
+    <div class="orbit orbit2">
+        <div class="planet planet2"></div>
+    </div>
+
+    <div class="orbit orbit3">
+        <div class="planet planet3"></div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Bouncing Ball in Box</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #1e1e2f;
+}
+
+/* Box */
+.box {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    border: 5px solid white;
+    overflow: hidden; /* keeps ball inside */
+}
+
+/* Ball */
+.ball {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background: radial-gradient(circle at 30% 30%, white, #ff4d4d);
+    border-radius: 50%;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: bounce 1.2s ease-in-out infinite;
+}
+
+/* Bounce Animation */
+@keyframes bounce {
+
+    0% {
+        top: 0;
+        transform: translateX(-50%) scale(1);
+    }
+
+    45% {
+        top: 250px;
+        transform: translateX(-50%) scale(1);
+    }
+
+    50% {
+        top: 250px;
+        transform: translateX(-50%) scale(1.2, 0.8); /* squash */
+    }
+
+    55% {
+        top: 250px;
+        transform: translateX(-50%) scale(1);
+    }
+
+    100% {
+        top: 0;
+        transform: translateX(-50%) scale(1);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <div class="ball"></div>
+</div>
+
+</body>
+</html>
